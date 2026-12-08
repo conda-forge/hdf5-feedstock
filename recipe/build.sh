@@ -1,6 +1,9 @@
 #!/bin/bash
 set -ex
 
+# this avoids hangs and delays with mpich on CI
+export FI_PROVIDER=tcp
+
 if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && $target_platform == "osx-arm64" ]]; then
   # using default values for conversion tests:
   # H5_LDOUBLE_TO_LONG_SPECIAL=FALSE
