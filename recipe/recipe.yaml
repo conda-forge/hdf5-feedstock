@@ -66,7 +66,9 @@ requirements:
     - aws-c-common
     - aws-c-sdkutils
   run_exports:
-    - ${{ pin_subpackage('hdf5', upper_bound='x') }} ${{ build_pin }}
+    - if: mpi_name != 'nompi'
+      then: ${{ pin_subpackage('hdf5', upper_bound='x', build=build_pin) }}
+      else: ${{ pin_subpackage('hdf5', upper_bound='x') }}
   ignore_run_exports:
     by_name:
       - libacl
