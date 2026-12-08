@@ -2,9 +2,9 @@
 
 *.patch binary
 *.diff binary
-recipe.yaml text eol=lf
+meta.yaml text eol=lf
 build.sh text eol=lf
-build.bat text eol=crlf
+bld.bat text eol=crlf
 
 # github helper pieces to make some files not show up in diffs automatically
 .azure-pipelines/* linguist-generated=true
@@ -18,4 +18,3 @@ build.bat text eol=crlf
 azure-pipelines.yml linguist-generated=true
 build-locally.py linguist-generated=true
 pixi.toml linguist-generated=true
-shippable.yml linguist-generated=true
