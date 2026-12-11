@@ -1,7 +1,7 @@
 {% set version = "2.2.0" %}
 {% set maj_min_patch_ver = "_".join(version.split(".")) %}
 {% set maj_min_ver = "_".join(version.split(".")[:2]) %}
-{% set build = 3 %}
+{% set build = 4 %}
 
 # recipe-lint fails if mpi is undefined
 {% set mpi = mpi or 'nompi' %}
@@ -50,7 +50,8 @@ build:
   number: {{ build }}
   string: {{ mpi_prefix }}_h{{ PKG_HASH }}_{{ build }}
   run_exports:
-    - {{ pin_subpackage('hdf5', max_pin='x') }} {{ build_pin }}
+    - {{ pin_subpackage('hdf5', max_pin='x') }}
+    - hdf5 * {{ build_pin }}
   ignore_run_exports:
     - libacl
   script_env:
