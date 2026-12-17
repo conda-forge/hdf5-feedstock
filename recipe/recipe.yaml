@@ -159,6 +159,10 @@ tests:
           - if not exist %PREFIX%\Library\bin\hdf5_hl.dll exit 1
           - if not exist %PREFIX%\Library\lib\hdf5_hl_cpp.lib exit 1
           - if not exist %PREFIX%\Library\bin\hdf5_hl_cpp.dll exit 1
+          # Check that HDF5_PLUGIN_PATH points into the installed environment
+          - if not exist %PREFIX%\etc\conda\env_vars.d\hdf5.json exit 1
+          - type %PREFIX%\etc\conda\env_vars.d\hdf5.json
+          - findstr /I /L /C:"%PREFIX:\=/%/Library/lib/hdf5/plugin" %PREFIX%\etc\conda\env_vars.d\hdf5.json || exit 1
           # Check ros3 driver
           - set "AWS_REGION=us-east-2"
           - h5dump --filedriver=ros3 "https://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5" | findstr "^HDF5"
