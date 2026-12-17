@@ -23,6 +23,12 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && $target_platform == "osx-arm64" ]
   CMAKE_ARGS="${CMAKE_ARGS} ${CMAKE_FORTRAN_ARGS}"
 fi
 
+if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "${CROSSCOMPILING_EMULATOR:-}" != "" ]]; then
+  # rattler-build does not pass CMAKE_CROSSCOMPILING_EMULATOR to the build.
+  # Without it, HDF5 uses the build machine's Fortran kinds.
+  CMAKE_ARGS="${CMAKE_ARGS} -DCMAKE_CROSSCOMPILING_EMULATOR=${CROSSCOMPILING_EMULATOR}"
+fi
+
 if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "${CROSSCOMPILING_EMULATOR:-}" == "" ]]; then
   # here we cannot run target binaries
   CMAKE_ARGS="${CMAKE_ARGS} -DBUILD_TESTING=OFF"
