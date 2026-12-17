@@ -154,10 +154,12 @@ make install V=1
 
 if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "$mpi" == "openmpi" ]]; then
   # openmpi cross builds compile with the wrappers from the build environment;
-  # point the installed HDF5 wrappers at the ones in the host environment
-  for wrapper in h5pcc h5pfc h5c++; do
-    sed -i.bak "s|${BUILD_PREFIX}/bin/mpi|${PREFIX}/bin/mpi|g" "${PREFIX}/bin/${wrapper}"
-    rm "${PREFIX}/bin/${wrapper}.bak"
+  # point the installed HDF5 scripts (h5pcc, h5pfc, h5c++, h5fuse) at the ones
+  # in the host environment
+  # https://github.com/conda-forge/hdf5-feedstock/issues/263
+  for script in $(grep -lI "${BUILD_PREFIX}/bin/mpi" "${PREFIX}"/bin/h5*); do
+    sed -i.bak "s|${BUILD_PREFIX}/bin/mpi|${PREFIX}/bin/mpi|g" "${script}"
+    rm "${script}.bak"
   done
 fi
 
