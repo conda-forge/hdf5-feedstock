@@ -88,13 +88,21 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && $target_platform == "osx-arm64" ]
   HDF5_OPTIONS="${HDF5_OPTIONS} --enable-tests=no"
 fi
 
+CONFIGURE_BUILD="--build=${BUILD}"
+if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "${CROSSCOMPILING_EMULATOR:-}" != "" ]]; then
+  # Target binaries run through the emulator. With --host but no --build,
+  # autoconf checks whether it can run them instead of assuming it cannot, so
+  # the run-time probes (long double, Fortran kinds) report the target's values.
+  CONFIGURE_BUILD=
+fi
+
 # regen config after patches to configure.ac
 ./autogen.sh
 
 ./configure --prefix="${PREFIX}" \
             --with-pic \
             --host="${HOST}" \
-            --build="${BUILD}" \
+            ${CONFIGURE_BUILD} \
             --with-zlib="${PREFIX}" \
             --with-szlib="${PREFIX}" \
             --with-pthread=yes  \
@@ -116,7 +124,7 @@ export OMPI_MCA_rmaps_base_oversubscribe=yes
 # also allow oversubscribing with mvapich
 export MVP_ENABLE_AFFINITY=0
 
-if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 ]]; then
+if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "${CROSSCOMPILING_EMULATOR:-}" == "" ]]; then
   # parentheses ( make this a sub-shell, so env and cwd changes don't persist
   # and we can safely unset env vars temporarily
   (
@@ -142,6 +150,15 @@ make -j "${CPU_COUNT}" ${VERBOSE_AT}
 
 make install V=1
 
+if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "$mpi" == "openmpi" ]]; then
+  # openmpi cross builds compile with the wrappers from the build environment;
+  # point the installed HDF5 wrappers at the ones in the host environment
+  for wrapper in h5pcc h5pfc h5c++; do
+    sed -i.bak "s|${BUILD_PREFIX}/bin/mpi|${PREFIX}/bin/mpi|g" "${PREFIX}/bin/${wrapper}"
+    rm "${PREFIX}/bin/${wrapper}.bak"
+  done
+fi
+
 if [[ ${mpi} == "mpich" || (${mpi} == "openmpi" && "$(uname)" == "Darwin") ]]; then
   # ph5diff hangs on darwin with openmpi, skip the test
   # ph5diff also crashes on mpich 4.1
@@ -165,6 +182,7 @@ else
   # Run parallel tests for other platforms, but exclude specific platforms
   if [[ ("$target_platform" != "linux-ppc64le") && \
         ("$target_platform" != "linux-aarch64") && \
+        ("$target_platform" != "linux-riscv64") && \
         ("$target_platform" != "osx-arm64") ]]; then
     # https://github.com/h5py/h5py/issues/817
     # https://forum.hdfgroup.org/t/hdf5-1-10-long-double-conversions-tests-failed-in-ppc64le/4077
