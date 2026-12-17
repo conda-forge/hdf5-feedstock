@@ -93,7 +93,9 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == 1 && "${CROSSCOMPILING_EMULATOR:-}" !=
   # Target binaries run through the emulator. With --host but no --build,
   # autoconf checks whether it can run them instead of assuming it cannot, so
   # the run-time probes (long double, Fortran kinds) report the target's values.
+  # The compiler activation exports build_alias, which acts like --build.
   CONFIGURE_BUILD=
+  unset build_alias
 fi
 
 # regen config after patches to configure.ac
