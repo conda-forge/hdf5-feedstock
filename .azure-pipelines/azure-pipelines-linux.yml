@@ -8,42 +8,6 @@ jobs:
     vmImage: $(vm_image)
   strategy:
     matrix:
-      linux_aarch64_mpimpich:
-        CONFIG: linux_aarch64_mpimpich
-        UPLOAD_PACKAGES: 'True'
-        DOCKER_IMAGE: quay.io/condaforge/linux-anvil-aarch64:alma10
-        docker_run_args: ''
-        build_workspace_dir: build_artifacts
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: ubuntu-latest
-      linux_aarch64_mpinompi:
-        CONFIG: linux_aarch64_mpinompi
-        UPLOAD_PACKAGES: 'True'
-        DOCKER_IMAGE: quay.io/condaforge/linux-anvil-aarch64:alma10
-        docker_run_args: ''
-        build_workspace_dir: build_artifacts
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: ubuntu-latest
-      linux_aarch64_mpiopenmpi:
-        CONFIG: linux_aarch64_mpiopenmpi
-        UPLOAD_PACKAGES: 'True'
-        DOCKER_IMAGE: quay.io/condaforge/linux-anvil-aarch64:alma10
-        docker_run_args: ''
-        build_workspace_dir: build_artifacts
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: ubuntu-latest
       linux_ppc64le_mpimpich:
         CONFIG: linux_ppc64le_mpimpich
         UPLOAD_PACKAGES: 'True'
@@ -81,7 +45,8 @@ jobs:
         tools_install_dir: ~/miniforge3
         vm_image: ubuntu-latest
   timeoutInMinutes: 360
-  variables: {}
+  variables:
+  - group: anaconda-org
 
   steps:
   # configure qemu binfmt-misc running.  This allows us to run docker containers
