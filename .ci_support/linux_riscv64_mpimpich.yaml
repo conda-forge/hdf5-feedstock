@@ -1,7 +1,7 @@
 DOCKER_PLATFORM:
 - linux/amd64
 aws_c_auth:
-- '1.1'
+- '1.2'
 aws_c_common:
 - '1.0'
 aws_c_http:
