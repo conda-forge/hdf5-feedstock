@@ -6,7 +6,7 @@ context:
   # recipe-lint fails if mpi is undefined
   mpi_name: ${{ mpi or 'nompi' }}
   # prioritize nompi via build number
-  build: ${{ build_base + 100 if mpi_name == 'nompi' else build_base }}
+  build: 1
   # add build string so packages can depend on
   # mpi or nompi variants
   # dependencies:
