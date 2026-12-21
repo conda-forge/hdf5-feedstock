@@ -11,7 +11,7 @@ jobs:
       osx_64_mpimpich:
         CONFIG: osx_64_mpimpich
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -21,7 +21,7 @@ jobs:
       osx_64_mpinompi:
         CONFIG: osx_64_mpinompi
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -31,7 +31,7 @@ jobs:
       osx_64_mpiopenmpi:
         CONFIG: osx_64_mpiopenmpi
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
